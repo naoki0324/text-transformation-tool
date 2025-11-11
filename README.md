@@ -1,11 +1,83 @@
-<div align="center">
+# テキスト変換ツール
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+ユーザーが入力したテキストを、マークダウンやJSON形式に相互変換できるWebアプリケーションです。GoogleのGemini APIを活用し、文脈を理解したインテリジェントな変換を実現します。
 
-  <h1>Built with AI Studio</h2>
+## スクリーンショット
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+![アプリケーションのスクリーンショット](./screenshot.png) 
+*(この画像はプレースホルダーです)*
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 主な機能
 
-</div>
+- **テキスト形式の相互変換**: 平文、マークダウン、JSON形式の間でテキストを変換します。
+- **入力形式の自動検出**: 入力されたテキストの形式（平文, マークダウン, JSON）を自動で判別します。
+- **Gemini APIによる高品質な変換**: Googleの強力なAIモデルを利用して、構造を理解し、自然で正確な変換を行います。
+- **直感的なUI**: シンプルで使いやすいインターフェースを提供します。
+- **コピー機能**: 変換結果をワンクリックでクリップボードにコピーできます。
+- **表示/非表示切り替え**: 入力エリアと出力エリアを個別に表示・非表示にできます。
+- **レスポンシブデザイン**: デスクトップでもモバイルでも快適に利用できます。
+
+## 使用技術
+
+- **フロントエンド**: React, TypeScript
+- **スタイリング**: Tailwind CSS
+- **AIモデル**: Google Gemini API (`@google/genai`)
+- **ビルドツール**: Vite (想定)
+
+## セットアップ方法
+
+1.  **リポジトリをクローン**:
+    ```bash
+    git clone <repository-url>
+    ```
+
+2.  **依存関係をインストール**:
+    プロジェクトディレクトリに移動し、`npm`または`yarn`でパッケージをインストールします。
+    ```bash
+    cd <project-directory>
+    npm install
+    ```
+
+3.  **環境変数の設定**:
+    プロジェクトのルートに `.env` ファイルを作成し、お使いのGoogle Gemini APIキーを設定します。
+    ```.env
+    API_KEY=YOUR_GEMINI_API_KEY
+    ```
+
+4.  **開発サーバーを起動**:
+    ```bash
+    npm run dev
+    ```
+
+5.  **ブラウザで確認**:
+    ブラウザで `http://localhost:5173` （ポートは異なる場合があります）にアクセスします。
+
+
+## 動作の仕組み
+
+1.  ユーザーが「入力テキスト」エリアにテキストを入力します。
+2.  アプリケーションは入力されたテキストの形式（平文、マークダウン、JSON）をリアルタイムで自動判別します。
+3.  ユーザーが「マークダウンに変換」または「JSONに変換」ボタンをクリックします。
+4.  `services/geminiService.ts` が、入力テキストと変換前後の形式を基に適切なプロンプトを生成し、Gemini APIにリクエストを送信します。
+5.  APIから返却された変換結果を「出力テキスト」エリアに表示します。
+
+
+## ファイル構成
+
+```
+.
+├── public/
+├── src/
+│   ├── components/      # 再利用可能なReactコンポーネント
+│   │   ├── icons.tsx
+│   │   ├── IconButton.tsx
+│   │   └── TextAreaWithControls.tsx
+│   ├── services/          # 外部サービスとの連携 (Gemini API)
+│   │   └── geminiService.ts
+│   ├── types.ts           # TypeScriptの型定義
+│   ├── App.tsx            # メインのアプリケーションコンポーネント
+│   └── index.tsx          # アプリケーションのエントリーポイント
+├── index.html
+├── metadata.json
+└── ...
+```

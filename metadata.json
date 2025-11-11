@@ -1,0 +1,5 @@
+{
+  "name": "Text Transformation Tool",
+  "description": "A web application that allows users to convert text between plain text, Markdown, and JSON formats using the power of the Gemini API for intelligent structuring and conversion.",
+  "requestFramePermissions": []
+}
